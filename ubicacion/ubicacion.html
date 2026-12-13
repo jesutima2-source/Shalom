@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shalom - Ubica una Agencia</title>
+  <link rel="stylesheet" href="ubicacion.css">
+  <!-- CDN de FontAwesome para los iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="mobile-body">
+
+  <div class="app-container">
+    <!-- Cabecera con botón de atención al cliente y perfil -->
+    <header class="app-header-nav">
+      <div class="logo">SHALOM<span class="dot">•</span></div>
+      <div class="header-actions">
+        <button 
+          type="button"
+          class="support-circle-btn" 
+          id="btnAtencion" 
+          title="Atención al Cliente" 
+          aria-label="Atención al Cliente"
+          onclick="window.location.href='../atencion_cliente/atencion.html'">
+          <i class="fa-solid fa-headset"></i>
+        </button>
+        <button type="button" class="profile-btn" id="btnProfile" aria-label="Perfil">
+          <i class="fa-solid fa-user"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenido con Scroll Interno -->
+    <div class="scrollable-content">
+      <main class="main-content">
+        
+        <!-- Tarjeta Blanca Principal -->
+        <div class="card">
+          <div class="summary-header">
+            <div>
+              <h3>Ubica una agencia</h3>
+              <p style="font-size: 0.75rem; color: #64748b;">Encuentra puntos de entrega y recojo cercanos</p>
+            </div>
+            <button type="button" class="gps-target-btn" id="btnGps" title="Mi ubicación actual">
+              <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+          </div>
+
+          <!-- Buscador de Ubicación -->
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="inputUbicacion" value="La Victoria, Lima" placeholder="Buscar distrito o dirección">
+            <button type="button" class="clear-btn" id="btnClear" title="Limpiar búsqueda"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <!-- Filtros Horizontales -->
+          <div class="filter-pills-scroll">
+            <button type="button" class="pill-btn active" data-filter="abierto"><i class="fa-solid fa-circle-check" style="font-size: 0.6rem;"></i> Abierto ahora</button>
+            <button type="button" class="pill-btn" data-filter="estacionamiento"><i class="fa-solid fa-square-parking"></i> Estacionamiento</button>
+            <button type="button" class="pill-btn" data-filter="24horas"><i class="fa-solid fa-clock"></i> 24 Horas</button>
+          </div>
+
+          <!-- Mapa Mock / Contenedor Visual -->
+          <div class="map-container-mock">
+            <!-- Puntos flotantes en el mapa -->
+            <div class="map-pin pin-surco" data-agency-key="surco" style="cursor: pointer;">Surco El Polo <i class="fa-solid fa-box"></i></div>
+            <div class="map-pin pin-borja" data-agency-key="borja" style="cursor: pointer;">San Borja</div>
+            
+            <div class="map-pin pin-central active-pin" data-agency-key="central" style="cursor: pointer;">
+              <i class="fa-solid fa-star" style="color: #fbbf24;"></i> SHALOM Centro
+            </div>
+            
+            <div class="map-pin pin-canada" data-agency-key="canada" style="cursor: pointer;">Agencia Canadá <i class="fa-solid fa-box"></i></div>
+            
+            <div class="map-gps-floating" id="btnMapaGps" style="cursor: pointer;">
+              <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+
+            <!-- Tarjeta flotante sobre el mapa -->
+            <div class="map-floating-card">
+              <div class="map-card-info">
+                <span class="dot-indicator blue-dot" style="position: static; display: inline-block; margin-right: 4px;"></span>
+                <strong id="mapCardTitle" style="font-size: 0.8rem; color: var(--text-dark);">Shalom - Agencia Principal</strong>
+                <p id="mapCardAddress" style="font-size: 0.65rem; color: #64748b; margin: 2px 0;">Av. Paseo de la República 1420</p>
+                <div class="map-card-meta">
+                  <span id="mapCardStatus" style="color: #047857; font-weight: 700;">Abierto hasta las 20:00</span>
+                  <span style="color: #94a3b8;">•</span>
+                  <span id="mapCardDistance" style="color: #64748b;">A 1.8 km (7 min)</span>
+                </div>
+              </div>
+              <button type="button" class="btn-como-llegar">
+                <i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar
+              </button>
+            </div>
+          </div>
+
+          <!-- Otras Agencias Disponibles -->
+          <div class="other-agencies-section">
+            <div class="other-header">
+              <span class="section-title-small" id="tituloOtrasAgencias">OTRAS AGENCIAS DISPONIBLES (4)</span>
+              <a href="#" class="ver-todas-link" id="btnVerTodas">Ver todas</a>
+            </div>
+
+            <!-- Item Agencia 1 -->
+            <div class="agency-item" data-agency-key="luna-pizarro" data-tags="abierto estacionamiento" style="cursor: pointer;">
+              <div class="agency-icon-box">
+                <i class="fa-solid fa-shop"></i>
+              </div>
+              <div class="agency-details">
+                <strong>Agencia La Victoria - Luna Pizarro</strong>
+                <p>Jr. Luna Pizarro 642 - Recojo y Envíos</p>
+              </div>
+              <div class="agency-meta-right">
+                <span class="distance-text">0.9 km</span>
+                <span class="status-open">Abierto</span>
+              </div>
+            </div>
+
+            <!-- Item Agencia 2 -->
+            <div class="agency-item" data-agency-key="lince" data-tags="abierto 24horas" style="margin-top: 8px; cursor: pointer;">
+              <div class="agency-icon-box">
+                <i class="fa-solid fa-shop"></i>
+              </div>
+              <div class="agency-details">
+                <strong>Agencia Lince - Petit Thouars</strong>
+                <p>Av. Petit Thouars 1822 - Carga express</p>
+              </div>
+              <div class="agency-meta-right">
+                <span class="distance-text">2.3 km</span>
+                <span class="status-open">Abierto</span>
+              </div>
+            </div>
+
+            <!-- Item Agencia 3 (visible al pulsar Ver todas) -->
+            <div class="agency-item extra-agency" data-agency-key="surco" data-tags="abierto estacionamiento" style="margin-top: 8px; cursor: pointer; display: none;">
+              <div class="agency-icon-box">
+                <i class="fa-solid fa-shop"></i>
+              </div>
+              <div class="agency-details">
+                <strong>Agencia Surco - El Polo</strong>
+                <p>Av. El Polo 540, Santiago de Surco - Encomiendas</p>
+              </div>
+              <div class="agency-meta-right">
+                <span class="distance-text">4.1 km</span>
+                <span class="status-open">Abierto</span>
+              </div>
+            </div>
+
+            <!-- Item Agencia 4 (visible al pulsar Ver todas) -->
+            <div class="agency-item extra-agency" data-agency-key="canada" data-tags="abierto 24horas estacionamiento" style="margin-top: 8px; cursor: pointer; display: none;">
+              <div class="agency-icon-box">
+                <i class="fa-solid fa-shop"></i>
+              </div>
+              <div class="agency-details">
+                <strong>Agencia La Victoria - Av. Canadá</strong>
+                <p>Av. Canadá 1190, La Victoria - Carga pesada y express</p>
+              </div>
+              <div class="agency-meta-right">
+                <span class="distance-text">1.4 km</span>
+                <span class="status-open">Abierto</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Footer institucional interno -->
+        <div class="footer-brand-info">
+          <div class="logo" style="font-size: 1.1rem; text-align: center;">SHALOM<span class="dot">•</span></div>
+          <p>RED NACIONAL DE TRANSPORTE Y LOGÍSTICA</p>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Barra de Navegación Inferior Sincronizada -->
+    <nav class="bottom-nav">
+      <a href="../envios/envio.html" class="nav-item">
+        <i class="fa-solid fa-box"></i>
+        <span>Mis envíos</span>
+      </a>
+      <a href="../cotizacion/cotizacion.html" class="nav-item">
+        <i class="fa-solid fa-calculator"></i>
+        <span>Cotización</span>
+      </a>
+      <a href="../rastreo/rastreo.html" class="nav-item">
+        <i class="fa-solid fa-barcode"></i>
+        <span>Rastreo</span>
+      </a>
+      <a href="ubicacion.html" class="nav-item active">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Agencias</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="ubicacion.js"></script>
+</body>
+</html>
